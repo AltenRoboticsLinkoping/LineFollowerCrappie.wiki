@@ -1,0 +1,7 @@
+Welcome to the LineFollowerCrappie wiki!
+
+The line follower is based on the idea of HSV-color segmentation and extraction of edges for detection of a yellowish yarn on a black background, typically an office floor. The camera used at present is a raspberyy pi 2 standard camera, which unfortunately has a large delay that makes real-time applications difficult. 
+
+The platform is an RP5 CH02 Arexx tread-based robot, currently controlled with an Arduino board using software from a different project (called serial.h in the current repo). 
+
+Motor commands and given such that robot attempts to keep the edge in the middle of the image, using a simple PID controller. Due to the delays in the camera, the tracking is most often lost when the path is curved. For this reason a state machine has been implmented that attempts to regain tracking using turn-and-search. The state machine is currently switching between manual and automatic control, preparing for a manual game control hand-over. The state machine can be extended to more complex behaviours like roaming and other tasks. 
